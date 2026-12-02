@@ -16,7 +16,7 @@ export function AppHeader() {
           <NavLink
             key={item.to}
             to={item.to}
-            end
+            end={item.to === '/'}
             className={({ isActive }) => (isActive ? `${styles.link} ${styles.active}` : styles.link)}
           >
             {item.label}

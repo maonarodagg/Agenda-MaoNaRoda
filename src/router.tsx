@@ -8,6 +8,8 @@ import { InvitePage } from './pages/InvitePage'
 import { LazyCalendarPage } from './pages/LazyCalendarPage'
 import { LoginPage } from './pages/LoginPage'
 import { MembersPage } from './pages/MembersPage'
+import { MinutesListPage } from './pages/MinutesListPage'
+import { MinutesPage } from './pages/MinutesPage'
 import { NoAccessPage } from './pages/NoAccessPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
 
@@ -27,6 +29,8 @@ export const router = createBrowserRouter([
           { path: '/', element: <LazyCalendarPage /> },
           { path: '/membros', element: <MembersPage /> },
           { path: '/categorias', element: <CategoriesPage /> },
+          { path: '/atas', element: <MinutesListPage /> },
+          { path: '/atas/:eventId', element: <MinutesPage /> },
         ],
       },
     ],

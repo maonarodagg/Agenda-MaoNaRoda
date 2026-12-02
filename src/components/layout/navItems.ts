@@ -7,6 +7,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Agenda', icon: '▦' },
+  { to: '/atas', label: 'Atas', icon: '✎' },
   { to: '/membros', label: 'Equipe', icon: '◉' },
   { to: '/categorias', label: 'Categorias', icon: '◆' },
 ]

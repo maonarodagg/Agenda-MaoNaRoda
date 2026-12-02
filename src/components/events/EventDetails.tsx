@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router'
 import { formatEventPeriod } from '../../domain/eventFormat'
 import { VISIBILITY_SHORT, type CalendarEvent, type Category } from '../../domain/events'
 import { Button } from '../ui/Button'
@@ -24,6 +25,7 @@ function isHttpUrl(value: string): boolean {
 // Detalhes do evento (RF-09). Editar/Excluir só aparecem pra criador e participantes.
 export function EventDetails(props: EventDetailsProps) {
   const { event, category, creatorName, participantNames, canEdit, deleting, error, onEdit, onDelete } = props
+  const navigate = useNavigate()
 
   return (
     <div className={styles.details}>
@@ -76,12 +78,18 @@ export function EventDetails(props: EventDetailsProps) {
 
       {error && <FormMessage tone="error">{error}</FormMessage>}
 
-      {canEdit && (
-        <div className={styles.actions}>
-          <ConfirmButton label="Excluir" confirmLabel="Excluir de vez" onConfirm={onDelete} disabled={deleting} />
-          <Button onClick={onEdit}>Editar</Button>
-        </div>
-      )}
+      <div className={styles.actions}>
+        {/* Quem vê o evento pode abrir e editar a ata (RN-12) */}
+        <Button variant="soft" className={styles.minutesButton} onClick={() => void navigate(`/atas/${event.id}`)}>
+          ✎ Ata da reunião
+        </Button>
+        {canEdit && (
+          <>
+            <ConfirmButton label="Excluir" confirmLabel="Excluir de vez" onConfirm={onDelete} disabled={deleting} />
+            <Button onClick={onEdit}>Editar</Button>
+          </>
+        )}
+      </div>
     </div>
   )
 }

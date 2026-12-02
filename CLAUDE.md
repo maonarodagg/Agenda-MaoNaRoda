@@ -50,4 +50,5 @@ se algo conflitar com o que eu pedir no chat, me avise antes de seguir.
 - Participante entra no evento direto (sem aceitar) e pode sair.
 - Conflito de horário só avisa. Dependência de tarefa só avisa.
 - Anexos: só links, sem upload.
+- Ata de reunião: uma por evento; quem vê o evento lê e edita a ata (RN-12).
 - Uma equipe só, sem multi-tenant.

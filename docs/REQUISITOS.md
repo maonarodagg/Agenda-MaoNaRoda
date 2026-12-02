@@ -1,6 +1,6 @@
 # Agenda da Equipe: Documento de Requisitos
 
-> Versão 1.1 · 16/11/2026 (login trocado de Google para e-mail + senha) · Status: **aguardando aprovação antes de começar a produzir**
+> Versão 1.2 · 02/12/2026 (1.1: login trocado de Google para e-mail + senha · 1.2: atas de reunião) · Status: **aguardando aprovação antes de começar a produzir**
 >
 > Legenda: **[DEFINIDO]** = você respondeu · **[PADRÃO]** = assumi o padrão de mercado, confirme ou mude · **[?]** = ponto em aberto
 
@@ -106,6 +106,14 @@ Só existe um papel: **Membro**. Todos têm as mesmas permissões gerais; o que 
 - **RF-35** **Histórico de alterações** em eventos e tarefas: quem mudou o quê e quando (criação, edição de campos, mudança de status, exclusão).
 - **RF-36** Lixeira com exclusão lógica (itens apagados ficam recuperáveis por um período) **[PADRÃO]**.
 
+### Extra: Atas de reunião (adicionado em 02/12/2026) [DEFINIDO]
+
+- **RF-37** Cada evento pode ter **uma ata**, aberta pelos detalhes do evento.
+- **RF-38** A ata tem uma **pauta em itens**: título, marcação de **"discutido"** e anotações por item. Os itens podem ser adicionados, editados, removidos e reordenados.
+- **RF-39** A ata também tem **resumo geral**, **decisões** e **encaminhamentos** (texto livre).
+- **RF-40** Tela **"Atas"** listando as atas que a pessoa pode ver, da reunião mais recente pra mais antiga, com o progresso da pauta (ex.: 3/5 discutidos).
+- **RF-41** A ata pode ser excluída; excluir o evento exclui a ata junto.
+
 ---
 
 ## 5. Regras de negócio
@@ -121,6 +129,7 @@ Só existe um papel: **Membro**. Todos têm as mesmas permissões gerais; o que 
 - **RN-09** Dependência não concluída gera aviso, nunca bloqueio.
 - **RN-10** Tarefa concluída ("Feito") guarda a data/hora de conclusão **[PADRÃO]**.
 - **RN-11** Lembrete já enviado não é reenviado, e mudar horário do evento reprograma os lembretes pendentes.
+- **RN-12** **Ata segue a visibilidade do evento:** quem vê o evento vê a ata **e pode editá-la** (inclusive membros que não são participantes de um evento de equipe). Garantido por RLS.
 
 ## 6. Requisitos não funcionais
 

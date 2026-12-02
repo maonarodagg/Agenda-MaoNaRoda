@@ -155,6 +155,58 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"meeting_minutes": {
+                  Row: {
+                    "action_items": string | null,"created_at": string,"created_by": string | null,"decisions": string | null,"event_id": string,"id": string,"summary": string | null,"updated_at": string,"updated_by": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action_items"?: string | null,"created_at"?: string,"created_by"?: string | null,"decisions"?: string | null,"event_id": string,"id"?: string,"summary"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Update: {
+                    "action_items"?: string | null,"created_at"?: string,"created_by"?: string | null,"decisions"?: string | null,"event_id"?: string,"id"?: string,"summary"?: string | null,"updated_at"?: string,"updated_by"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "meeting_minutes_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "meeting_minutes_event_id_fkey"
+      columns: ["event_id"]
+isOneToOne: true
+      referencedRelation: "events"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "meeting_minutes_updated_by_fkey"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"minute_agenda_items": {
+                  Row: {
+                    "discussed": boolean,"id": string,"minutes_id": string,"notes": string | null,"position": number,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "discussed"?: boolean,"id"?: string,"minutes_id": string,"notes"?: string | null,"position"?: number,"title": string
+                  }
+                  Update: {
+                    "discussed"?: boolean,"id"?: string,"minutes_id"?: string,"notes"?: string | null,"position"?: number,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "minute_agenda_items_minutes_id_fkey"
+      columns: ["minutes_id"]
+isOneToOne: false
+      referencedRelation: "meeting_minutes"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "avatar_url": string | null,"created_at": string,"email": string,"full_name": string | null,"id": string
@@ -232,6 +284,9 @@ isOneToOne: true
                            },
 "save_event":
 { Args: { "p_all_day": boolean,"p_category_id"?: string,"p_description"?: string,"p_end_at": string,"p_id"?: string,"p_links": Json,"p_location"?: string,"p_participant_ids": (string)[],"p_start_at": string,"p_title": string,"p_visibility": Database["public"]['Enums']["event_visibility"] }; Returns: string
+                           },
+"save_minutes":
+{ Args: { "p_action_items"?: string,"p_decisions"?: string,"p_event_id": string,"p_items": Json,"p_summary"?: string }; Returns: string
                            }
           }
           Enums: {
